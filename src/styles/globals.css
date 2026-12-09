@@ -1,0 +1,136 @@
+@import "tailwindcss" source("..");
+@source "../../index.html";
+
+@theme {
+  /* Brand Palette — Bajrang Bali Milk Suppliers */
+  --color-forest: #173D32;
+  --color-forest-deep: #0F2921;
+  --color-forest-soft: #1F4E40;
+
+  --color-sage: #8DA897;
+  --color-sage-light: #DCE5DF;
+  --color-sage-muted: #B8C9BE;
+
+  --color-ivory: #F8F6EF;
+  --color-ivory-warm: #EFECE1;
+  --color-ivory-deep: #E5E0D0;
+
+  --color-cream: #FFFFFF;
+
+  --color-gold: #C8A96A;
+  --color-gold-light: #E2CCA0;
+  --color-gold-deep: #A68648;
+
+  --color-charcoal: #242923;
+  --color-charcoal-muted: #5A6258;
+  --color-charcoal-subtle: #7B8479;
+
+  /* Editorial Typography */
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Custom Easings */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural grain & rules */
+.hairline-border {
+  border-color: color-mix(in srgb, var(--color-charcoal) 12%, transparent);
+}
+
+.hairline-border-light {
+  border-color: color-mix(in srgb, var(--color-ivory) 16%, transparent);
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest);
+}
+
+/* ============================================================================
+   PRINT — show only the order receipt (order confirmation / invoice view)
+   ============================================================================ */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #receipt,
+  #receipt * {
+    visibility: visible;
+  }
+
+  #receipt {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0.5rem 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  #receipt a,
+  #receipt button {
+    display: none !important;
+  }
+}

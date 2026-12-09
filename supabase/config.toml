@@ -1,0 +1,17 @@
+# Supabase CLI configuration — Bajrang Bali Milk Suppliers
+# This file makes Edge Function deploys repeatable. It contains NO secrets.
+# Link your project once:  supabase link --project-ref <your-project-ref>
+# Then:                    supabase db push   (applies supabase/migrations/*.sql)
+#                          supabase functions deploy create-razorpay-order
+#                          supabase functions deploy verify-razorpay-payment
+#                          supabase secrets set RAZORPAY_KEY_ID=... RAZORPAY_KEY_SECRET=...
+
+project_id = "bajrang-bali-milk-suppliers"
+
+[functions.create-razorpay-order]
+# Reject calls without a valid user JWT at the gateway, before user code runs.
+# The function re-verifies the token and checks ownership/admin independently.
+verify_jwt = true
+
+[functions.verify-razorpay-payment]
+verify_jwt = true
